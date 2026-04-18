@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Spam Filter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>SMS Spam Filter 📨</h1>
+        <p>Enter a message below to check if it's spam or not.</p>
+        
+        <form action="/predict" method="post">
+            <textarea name="message" rows="6" placeholder="Type your message here..." required>{{ message or '' }}</textarea>
+            <button type="submit">Check Message</button>
+        </form>
+        
+        {% if result %}
+        <div class="result">
+            <h2>Result:</h2>
+            <p class="prediction {{ 'spam' if 'SPAM' in result else 'ham' }}">{{ result }}</p>
+        </div>
+        {% endif %}
+    </div>
+    <footer>
+        <p>Powered by Flask & Scikit-learn</p>
+    </footer>
+</body>
+</html>
